@@ -1,8 +1,20 @@
 <div class="publications">
-  
+
   <h2>publications</h2>
 
-  {% bibliography -f papers -q @*[selected=true && status!=preprint] --group_by year --group_order descending --sort_by year,month --order descending,descending %}
+  {% bibliography -f papers -q @*[selected=true && status!=preprint] --group_by year --group_order descending --sort_by year,pubnum --order descending,descending %}
+
+  <script>
+    (() => {
+      const label = item => item.querySelector('abbr.badge')?.textContent.trim() || '';
+      const collator = new Intl.Collator('en', { numeric: true });
+      for (const list of document.currentScript.parentElement.querySelectorAll('ol.bibliography')) {
+        const items = Array.from(list.children);
+        items.sort((a, b) => collator.compare(label(b), label(a)));
+        list.append(...items);
+      }
+    })();
+  </script>
 
   <h2>preprints</h2>
 
